@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>BuyNest | Account</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="assets/images/BuyNest-logo01.png" rel="icon">
+        <link rel="stylesheet" href="assets/css/notification.css">
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+        <!-- Icon Font Stylesheet -->
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- Libraries Stylesheet -->
+        <link href="assets/css/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+        <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="assets/css/account/bootstrap.min.css" rel="stylesheet">
+
+        
+        <!-- Template Stylesheet -->
+        <link href="assets/css/account/style.css" rel="stylesheet">
+        <link href="assets/css/style1.css" rel="stylesheet">
+    </head>
+
+
+    <body class="sticky-header" onload="loadData(); loadHeaderFooter();">
+
+        <div id="welcome">
+            
+        </div>
+
+        <div class="container-xxl position-relative bg-white d-flex p-0">
+            <div id="welcome">
+            
+        </div>
+            
+            <!-- Spinner Start -->
+            <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+                <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+            </div>
+            <!-- Spinner End -->
+
+
+            <!-- Sidebar Start -->
+            <div class="sidebar pe-1 pb-3">
+                <nav class="navbar bg-light navbar-light">
+                    <a class="navbar-brand mx-4 mb-3 mt-5">
+                        <img style="max-height: 70px" class="img-fluid mb-3" src="assets/images/BuyNest-logo03.png" alt="">
+                    </a>
+                    <div class="d-flex align-items-center ms-4 mb-4">
+                        <div class="position-relative">
+                            <img class="rounded-circle" src="assets/images/ai-generated-9058456_640.jpg" alt="" style="width: 40px; height: 40px;">
+                            <div class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1"></div>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="mb-1" id="username">Jhon Doe</h6>
+                            <span>Member since</span><br/>
+                            <span id="since">  </span>
+                        </div>
+                    </div>
+                    <div class="navbar-nav nav w-100" role="tablist">
+                        <a href="#nav-account" class="nav-item nav-link active" data-bs-toggle="tab"  role="tab" aria-selected="true"><i class="fa fa-solid fa-user me-2"></i>Account Details</a>
+                        <a href="#nav-orders" class="nav-item nav-link" data-bs-toggle="tab" role="tab" aria-selected="false"><i class="fa fa-solid fa-shopping-basket me-2"></i>Orders</a>
+                        <a href="#nav-address" class="nav-item nav-link" data-bs-toggle="tab" role="tab" aria-selected="false"><i class="fa fa-solid fa-home me-2"></i>Addresses</a>
+                        <a href="#nav-message" class="nav-item nav-link" data-bs-toggle="tab" role="tab" aria-selected="false"><i class="bi bi-chat-left-dots-fill me-2"></i>Messages</a>
+                        <a class="nav-item nav-link" href="#" onclick="signOut();"><i class="bi bi-box-arrow-right me-2"></i>Logout</a>
+
+                    </div>
+                </nav>
+            </div>
+            <!-- Sidebar End -->
+
+
+            <!-- Content Start -->
+            <div class="content">
+                <!-- Navbar Start -->
+                <nav class="navbar navbar-expand bg-light navbar-light position-absolute sticky-top px-5 py-0">
+
+                    <div class="navbar-nav align-items-center ms-auto">
+                        <a href="#" class="sidebar-toggler bg-secondary flex-shrink-0">
+                            <i class="fa fa-bars"></i>
+                        </a>
+                    </div>
+                </nav>
+                <!-- Navbar End -->
+
+                <!-- Recent Sales Start -->
+                <div class="container-fluid pt-4 px-4">
+                    <div class="bg-light text-center rounded p-5">
+                        <div class="tab-content">
+
+                            <div class="tab-pane fade" id="nav-orders" role="tabpanel">
+                                <div class="axil-dashboard-order">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Order</th>
+                                                    <th scope="col">Products</th>
+                                                    <th scope="col">Date</th>
+                                                    <th scope="col">Status</th>
+                                                    <th scope="col">Total</th>
+                                                    <th scope="col">Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">#1234</th>
+                                                    <td>Apple iPhone 15 Pro <br/> Samsung Galaxy Note 20</td>
+                                                    <td>September 02, 2024</td>
+                                                    <td>Delivered</td>
+                                                    <td>Rs 0.00</td>
+                                                    <td><a href="#" class="axil-btn view-btn">View</a></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="nav-message" role="tabpanel">
+                                <div class="axil-dashboard-message">
+                                    <div class="row">
+                                        <div class="col-md-6 col-xl-5">
+                                            <div class="col-12">
+                                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                                    <h4 class="title mb-2">Messages</h4>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center border py-3">
+                                                <div class="w-100 ms-3">
+                                                    <div class="d-flex w-100 justify-content-between">
+                                                        <h6 class="mb-0">Jhon Doe</h6>
+                                                        <small>15 minutes ago</small>
+                                                    </div>
+                                                    <p style="text-align: left">Short message goes here...</p>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center border py-3">
+                                                <div class="w-100 ms-3">
+                                                    <div class="d-flex w-100 justify-content-between">
+                                                        <h6 class="mb-0">Jhon Doe</h6>
+                                                        <small>15 minutes ago</small>
+                                                    </div>
+                                                    <p style="text-align: left">Short message goes here...</p>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center border py-3">
+                                                <div class="w-100 ms-3">
+                                                    <div class="d-flex w-100 justify-content-between">
+                                                        <h6 class="mb-0">Jhon Doe</h6>
+                                                        <small>15 minutes ago</small>
+                                                    </div>
+                                                    <p style="text-align: left">Short message goes here...</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-6 col-xl-7 mt-3">
+                                            <div class="col-12">
+                                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                                    <h5 class="title mb-2">Message Body</h5>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center border py-3">
+                                                <div class="w-100 ms-3">
+                                                    <div class="d-flex w-100 justify-content-between">
+                                                        <h6 class="mb-0">Jhon Doe</h6>
+                                                        <small>15 minutes ago</small>
+                                                    </div>
+                                                    <p style="text-align: left">Short message goes here...</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="nav-address" role="tabpanel">
+                                <div class="axil-dashboard-address">
+                                    <div class="row row--30">
+                                        <div class="col-lg-12">
+                                            <div class="address-info mb--40">
+                                                <div class="addrss-header d-flex align-items-center justify-content-between">
+                                                    <h4 class="title mb-0">Current Shipping Address</h4>
+                                                    <a href="#" class="address-edit"><i class="far fa-edit"></i></a>
+                                                </div>
+                                                <hr>
+                                                <ul class="list-unstyled" id="addressUL">
+                                                    <li id="addName">Name: Name</li>
+                                                    <li id="addEmail">Email:  example@email.com</li>
+                                                    <li id="contact">Phone:  Phone Number</li>
+                                                    <li id="address">Address:  Your Address</li>
+                                                </ul>
+                                                <hr>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade show active" id="nav-account" role="tabpanel">
+                                <div class="col-lg-12">
+                                    <div class="axil-dashboard-account">
+                                        <form class="account-details-form">
+                                            <div class="row">
+                                                <div class="col-lg-6 mb-3">
+                                                    <div class="form-floating">
+                                                        <input id="firstName" type="text" class="form-control" placeholder="First Name" value="">
+                                                        <label for="firstName">First Name</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6 mb-3">
+                                                    <div class="form-floating">
+                                                        <input id="lastName" type="text" placeholder="Last Name" class="form-control" value="">
+                                                        <label for="lastName">Last Name</label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-xxl-6 mb-3">
+                                                    <div class="form-floating">
+                                                        <input id="lineOne" type="text" class="form-control" placeholder="Address Line One" value="">
+                                                        <label for="lineOne">Address Line One</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xxl-6 mb-3">
+                                                    <div class="form-floating">
+                                                        <input id="lineTwo" type="text" class="form-control" placeholder="Address Line Two" value="">
+                                                        <label for="lineTwo">Address Line Two</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6 mb-3">
+                                                    <div class="form-floating">
+                                                        <select class="form-select" id="provinceSelect">
+                                                            <option value="0">Select</option>
+                                                        </select>
+                                                        <label for="provinceSelect">Province</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6 mb-3">
+                                                    <div class="form-floating">
+                                                        <select class="form-select" id="districtSelect">
+                                                            <option value="0">Select</option>
+                                                        </select>
+                                                        <label for="districtSelect">District</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6 mb-3">
+                                                    <div class="form-floating">
+                                                        <select class="form-select" id="citySelect">
+                                                            <option value="0">Select</option>
+                                                        </select>
+                                                        <label for="citySelect">City</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6 mb-3">
+                                                    <div class="form-floating">
+                                                        <input id="postalCode" type="text" class="form-control" placeholder="Postal Code" value="">
+                                                        <label for="postalCode">Postal Code</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6 mb-3">
+                                                    <div class="form-floating">
+                                                        <input id="phone" type="text" class="form-control" placeholder="Phone" value="">
+                                                        <label for="phone">Phone</label>
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="col-12">
+                                                    <h5 class="title mt-2">Password Change</h5>
+                                                    <div class="form-floating mb-3">
+                                                        <input id="currentPassword" type="password" class="form-control" placeholder="Current Password" value="">
+                                                        <label>Current Password</label>
+                                                    </div>
+                                                    <div class="form-floating mb-3">
+                                                        <input id="newPassword" type="password" class="form-control" placeholder="New Password">
+                                                        <label>New Password</label>
+                                                    </div>
+                                                    <div class="form-floating mb-3">
+                                                        <input id="confirmPassword" type="password" class="form-control" placeholder="Confirm New Password">
+                                                        <label>Confirm New Password</label>
+                                                    </div>
+                                                    <div class="form-floating mb--0 d-grid">
+                                                        <a class="btn btn-primary w-100" onclick="saveChanges();">Save Changes</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Recent Sales End -->
+
+                <div class="container-fluid pt-4 px-4">
+                    <div class="bg-light rounded p-4">
+                        <div class="row px-xl-5 pb-3">
+                            <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
+                                <div class="d-flex align-items-center border mb-4" style="padding: 30px;">
+                                    <h1 class="fa fa-check text-primary m-0 mr-3"></h1>
+                                    <h5 class="font-weight-semi-bold m-0">Quality Product</h5>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
+                                <div class="d-flex align-items-center border mb-4" style="padding: 30px;">
+                                    <h1 class="fa fa-shipping-fast text-primary m-0 mr-2"></h1>
+                                    <h5 class="font-weight-semi-bold m-0">Free Shipping</h5>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
+                                <div class="d-flex align-items-center border mb-4" style="padding: 30px;">
+                                    <h1 class="fas fa-exchange-alt text-primary m-0 mr-3"></h1>
+                                    <h5 class="font-weight-semi-bold m-0">14-Day Return</h5>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
+                                <div class="d-flex align-items-center border mb-4" style="padding: 30px;">
+                                    <h1 class="fa fa-phone-volume text-primary m-0 mr-3"></h1>
+                                    <h5 class="font-weight-semi-bold m-0">24/7 Support</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+            <!-- Content End -->
+
+            
+
+            <!-- Back to Top -->
+            <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+        </div>
+        
+        <!-- Footer Start -->
+        <div id="bye">
+
+        </div>
+        <!-- Footer End -->
+
+        <!-- JavaScript Libraries -->
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+        <script src="assets/js/content-loader.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/account/chart.min.js"></script>
+        <script src="assets/js/easing/easing.min.js"></script>
+        <script src="assets/js/account/waypoints.min.js"></script>
+        <script src="assets/js/owlcarousel/owl.carousel.min.js"></script>
+        <script src="assets/js/account/moment.min.js"></script>
+        <script src="assets/js/account/moment-timezone.min.js"></script>
+        <script src="assets/js/account/tempusdominus-bootstrap-4.min.js"></script>
+
+        <!-- Template Javascript -->
+        <script src="assets/js/account/main.js"></script>
+        <script src="assets/js/notification.js"></script>
+        <script src="assets/js/sign-out.js"></script>
+        <script src="assets/js/my-account.js"></script>
+    </body>
+</html>

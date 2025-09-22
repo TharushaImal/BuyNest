@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <title>BuyNest | Sign In</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="assets/images/BuyNest-logo01.png" rel="icon">
+        <link rel="preconnect" href="https://fonts.gstatic.com">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap">
+        <link rel="stylesheet" href="assets/css/notification.css">
+        <style media="screen">
+            *,
+            *:before,
+            *:after{
+                padding: 0;
+                margin: 0;
+                box-sizing: border-box;
+            }
+            body{
+                margin: 0;
+                height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                position: relative;
+                overflow: hidden;
+                background-image: url('assets/images/login-signinBackgroundImage.png');
+            }
+            .scroll-container {
+                /*width: 420px;*/
+                height: 100vh;
+                width: 100vw;
+                overflow-y: auto;
+                overflow-x: auto;
+                /*border-radius: 8px;*/
+                /*padding: 20px;*/
+            }
+            .background {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-image: url('assets/images/login-signinBackgroundImage.png');
+                background-repeat: no-repeat;
+                background-size: cover;
+                filter: blur(6px);
+                z-index: -1;
+            }
+            form{
+                max-height: 700px;
+                max-width: 420px;
+                background-color: rgba(250,250,244,0.7);
+                position: absolute;
+                transform: translate(-50%,-50%);
+                top: 50%;
+                left: 50%;
+                border-radius: 10px;
+                backdrop-filter: blur(10px);
+                border: 2px solid rgba(45,45,45,0.7);
+                box-shadow: 0 0 40px rgba(8,7,16,0.6);
+                padding: 50px 35px;
+            }
+            form *{
+                font-family: 'Poppins',sans-serif;
+                color: #2E4A42;
+                letter-spacing: 0.5px;
+                outline: none;
+                border: none;
+            }
+            p{
+                font-size: 22px;
+                font-weight: 400;
+                line-height: 35px;
+                text-align: left;
+                color: #2D2D2D;
+            }
+            form h1{
+                font-size: 38px;
+                font-weight: 600;
+                line-height: 42px;
+                text-align: center;
+            }
+            form h3{
+                font-size: 32px;
+                font-weight: 500;
+                line-height: 40px;
+                text-align: center;
+                color: #C46A50;
+            }
+
+            label{
+                display: block;
+                margin-top: 30px;
+                font-size: 16px;
+                font-weight: 500;
+            }
+            input{
+                display: block;
+                height: 50px;
+                width: 100%;
+                background-color: rgba(45,45,45,0.15);
+                border-radius: 3px;
+                padding: 0 10px;
+                margin-top: 8px;
+                font-size: 14px;
+                font-weight: 300;
+            }
+            ::placeholder{
+                color: #e5e5e5;
+            }
+            button{
+                border: 2px solid gray;
+            }
+            .login{
+                margin-top: 30px;
+                width: 100%;
+                background-color: #2E4A42;
+                color: #080710;
+                padding: 15px 0;
+                font-size: 18px;
+                font-weight: 600;
+                border-radius: 5px;
+                color: #FAFAF4;
+                cursor: pointer;
+            }
+            .login:hover{
+                background-color: rgba(46,90,66,0.9);
+            }
+            .social{
+                margin-top: 20px;
+                display: flex;
+            }
+            .social div{
+                background: red;
+                width: 150px;
+                border-radius: 3px;
+                padding: 5px 5px 5px 5px;
+                background-color: rgba(255,255,255,0.27);
+                color: #eaf0fb;
+                text-align: center;
+            }
+            .signup:hover{
+                background-color: rgba(229,229,170,0.9);
+            }
+            .social span{
+                /*margin-left: 15px;*/
+                color: #2D2D2D;
+            }
+            .signup{
+                margin-right: 0px;
+                text-align: center;
+                text-decoration: none;
+                /*margin-top: 50px;*/
+                width: 80%;
+                background-color: #E5DCC3;
+                color: #080710;
+                /*border-color: #080710;*/
+                padding: 15px 0;
+                font-size: 18px;
+                font-weight: 600;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="background">
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+        <form class="scroll-container">
+            <div>
+                <p>Hey,</p> 
+                <p>Welcome back to </p> <h1>BuyNest</h1>&nbsp;
+                <h3>Login Here</h3>
+                <label for="email">Email</label>
+                <input type="email" placeholder="Email" id="email">
+
+                <label for="password">Password</label>
+                <input type="password" placeholder="Password" id="password">
+
+                <button type="button" class="login" onclick="signIn();">Log In</button>
+                <div class="social">
+                    <span>Don't have an account?</span>
+                    <a class="signup" href="sign-up.html">Sign Up</a>
+                </div>
+            </div>
+        </form>
+        <script src="assets/js/notification.js"></script>
+        <script src="assets/js/sign-in.js"></script>
+    </body>
+</html>
