@@ -301,3 +301,31 @@ body {
     }
 }
 
+/* The Dark Alert Box */
+.ava-alert.ava-dark {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+    border: 1px solid #333;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* The Text inside */
+.ava-alert.ava-dark .ava-alert__text {
+    color: #e0e0e0 !important;
+}
+
+/* The Button in Dark Mode */
+.ava-alert.ava-dark .ava-alert__btn {
+    background-color: #2d2d2d !important;
+    color: #ffffff !important;
+    border-top: 1px solid #333 !important;
+}
+
+.ava-alert.ava-dark .ava-alert__btn:hover {
+    background-color: #3d3d3d !important;
+}
+
+/* Progress bar color for dark mode */
+.ava-alert.ava-dark .ava-progress-bar {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+}
