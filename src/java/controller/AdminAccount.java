@@ -27,8 +27,9 @@ public class AdminAccount extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         HttpSession ses = request.getSession(false);
-        if (ses != null && ses.getAttribute("user") != null) {
-            Admin admin = (Admin) ses.getAttribute("user");
+        if (ses != null && ses.getAttribute("admin") != null) {
+            Admin admin = (Admin) ses.getAttribute("admin");
+            System.out.println(admin);
             JsonObject responseObject = new JsonObject();
             responseObject.addProperty("userName", admin.getUsername());
             responseObject.addProperty("role", admin.getRole().getName());
@@ -41,7 +42,10 @@ public class AdminAccount extends HttpServlet {
             String toJson = gson.toJson(responseObject);
             response.setContentType("application/json");
             response.getWriter().write(toJson);
-        }
+        } 
+//        else {
+//            response.sendRedirect("sign-in.html");
+//        }
     }
 
     @Override

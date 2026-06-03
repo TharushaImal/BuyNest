@@ -3,10 +3,13 @@ package controller;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import hibernate.Admin;
+import hibernate.Cart;
 import hibernate.Customer;
 import hibernate.HibernateUtil;
+import hibernate.Product;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.Map;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -17,6 +20,7 @@ import model.Util;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Criterion;
 import org.hibernate.criterion.Restrictions;
 
@@ -39,7 +43,7 @@ public class SignIn extends HttpServlet {
         System.out.println(password);
 
         if (email.isEmpty()) {
-            responseObject.addProperty("message", "Email can not be empty!");
+            responseObject.addProperty("message", "Email cannot be empty!");
         } else if (!Util.isEmailValid(email)) {
             responseObject.addProperty("message", "Not a valid Email!");
         } else if (password.isEmpty()) {
@@ -60,11 +64,12 @@ public class SignIn extends HttpServlet {
             if (!a1.list().isEmpty()) {
 
                 Admin admin = (Admin) a1.list().get(0);
-                responseObject.addProperty("status", true);
-
                 HttpSession ses = request.getSession();
 
-                ses.setAttribute("user", admin);
+                ses.removeAttribute("customer");
+                ses.setAttribute("admin", admin);
+
+                responseObject.addProperty("status", true);
                 responseObject.addProperty("message", "admin");
 
             } else {
@@ -81,17 +86,71 @@ public class SignIn extends HttpServlet {
                     responseObject.addProperty("message", "Invalid credentials!");
                 } else {
                     Customer customer = (Customer) c1.list().get(0);
-                    responseObject.addProperty("status", true);
-
                     HttpSession ses = request.getSession();
+
+                    ses.removeAttribute("admin");
 
                     if (!customer.getVerification().equals("Verified")) {
 
                         ses.setAttribute("email", email);
+                        responseObject.addProperty("status", true);
                         responseObject.addProperty("message", "1");
 
                     } else {
-                        ses.setAttribute("user", customer);
+                        ses.setAttribute("customer", customer);
+
+                        Map<Integer, Integer> sessionCart = (Map<Integer, Integer>) ses.getAttribute("sessionCart");
+
+                        if (sessionCart != null && !sessionCart.isEmpty()) {
+
+                            Session hibernateSession = HibernateUtil.getSessionFactory().openSession();
+                            Transaction tx = hibernateSession.beginTransaction();
+
+                            for (Map.Entry<Integer, Integer> entry : sessionCart.entrySet()) {
+
+                                int productId = entry.getKey();
+                                int qty = entry.getValue();
+
+                                Product product = (Product) hibernateSession.get(Product.class, productId);
+
+                                if (product != null) {
+
+                                    Criteria c = hibernateSession.createCriteria(Cart.class);
+                                    c.add(Restrictions.eq("customer", customer));
+                                    c.add(Restrictions.eq("product", product));
+
+                                    Cart existingCart = (Cart) c.uniqueResult();
+
+                                    if (existingCart != null) {
+
+                                        int newQty = existingCart.getQty() + qty;
+
+                                        if (newQty <= product.getQty()) {
+                                            existingCart.setQty(newQty);
+                                            hibernateSession.update(existingCart);
+                                        }
+
+                                    } else {
+
+                                        if (qty <= product.getQty()) {
+                                            Cart newCart = new Cart();
+                                            newCart.setCustomer(customer);
+                                            newCart.setProduct(product);
+                                            newCart.setQty(qty);
+
+                                            hibernateSession.save(newCart);
+                                        }
+                                    }
+                                }
+                            }
+
+                            tx.commit();
+                            hibernateSession.close();
+
+                            ses.removeAttribute("sessionCart"); //==============
+                        }
+
+                        responseObject.addProperty("status", true);
                         responseObject.addProperty("message", "2");
                     }
                 }

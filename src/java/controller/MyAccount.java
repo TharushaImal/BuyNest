@@ -28,8 +28,8 @@ public class MyAccount extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         HttpSession ses = request.getSession(false);
-        if (ses != null && ses.getAttribute("user") != null) {
-            Customer customer = (Customer) ses.getAttribute("user");
+        if (ses != null && ses.getAttribute("customer") != null) {
+            Customer customer = (Customer) ses.getAttribute("customer");
             JsonObject responseObject = new JsonObject();
             responseObject.addProperty("firstName", customer.getFirstName());
             responseObject.addProperty("lastName", customer.getLastName());
@@ -51,11 +51,13 @@ public class MyAccount extends HttpServlet {
 //            String district = ad.getCity().getDistrict().getProvince().getName();
 
 //            System.out.println(responseObject);
-
             String toJson = gson.toJson(responseObject);
             response.setContentType("application/json");
             response.getWriter().write(toJson);
-        }
+        } 
+//        else {
+//            response.sendRedirect("sign-in.html");
+//        }
     }
 
     @Override
@@ -150,7 +152,7 @@ public class MyAccount extends HttpServlet {
                     s.save(address);
 
                     s.beginTransaction().commit();
-                    
+
                     //session-management
                     ses.setAttribute("user", customer1);
                     //session-management-end

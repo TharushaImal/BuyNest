@@ -19,7 +19,7 @@ public class SignOut extends HttpServlet {
         JsonObject responseObject = new JsonObject();
         responseObject.addProperty("status", false);
         HttpSession ses = request.getSession(false);
-        if (ses != null && ses.getAttribute("user") != null) {
+        if (ses != null && (ses.getAttribute("customer") != null || ses.getAttribute("admin") != null)) {
             ses.invalidate();
             responseObject.addProperty("status", true);
         }
