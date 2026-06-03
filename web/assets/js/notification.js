@@ -1,10 +1,10 @@
 
-const ava = ({ icon = 'success', toast = false, progressBar = true, text = null, timer = 4000, btnText = 'Okay', direction = 'rtl', position = 'top-right' }) => {
+const ava = ({ icon = 'success', toast = false, progressBar = true, text = null, timer = 4000, btnText = 'Okay', direction = 'rtl', position = 'top-right', theme = 'dark' }) => {
     const modal = document.createElement('section');
     modal.setAttribute('class', 'ava-modal');
     document.body.appendChild(modal);
     const alert = document.createElement('div');
-    alert.setAttribute('class', 'ava-alert');
+    alert.setAttribute('class', `ava-alert ${theme === 'dark' ? 'ava-dark' : ''}`);
     modal.appendChild(alert);
     var avaIcon;
     if (icon == 'success' && toast == false) {
