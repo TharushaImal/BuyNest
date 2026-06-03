@@ -8,7 +8,7 @@ async function checkSessionCart() {
     if (!response.ok) {
         ava({
             icon: 'danger',
-            text: "Something went wrong! Try again shortly"
+            text: "Something went wrong! Try again shortly bye"
         });
     }
 }
@@ -21,90 +21,90 @@ async function loadProductData() {
         const json = await response.json();
         if (json.status) {
             console.log(json);
-            loadCategory(json);
+            loadProducts(json);
+            console.log("json hello");
             loadNewArrivals(json);
         } else {
             ava({
                 icon: 'danger',
-                text: "Something went wrong! Try again shortly"
+                text: "Something went wrong! Try again shortly bye bye"
             });
         }
     } else {
         ava({
             icon: 'danger',
-            text: "Something went wrong! Try again shortly"
+            text: "Something went wrong! Try again shortly bye bye bye"
         });
     }
 }
 
-function loadCategory(json) {
-    const product_brand_container = document.getElementById("product-brand-container");
-    let product_brand_card = document.getElementById("product-brand-card");
-    product_brand_container.innerHTML = "";
-    let card_delay = 200;
-    json.brandList.forEach(item => {
-        let product_brand_card_clone = product_brand_card.cloneNode(true);
-        product_brand_card_clone.querySelector("#product-brand-mini-card")
-                .setAttribute("data-sal", "zoom-out");
-        product_brand_card_clone.querySelector("#product-brand-mini-card")
-                .setAttribute("data-sal-delay", String(card_delay));
-        product_brand_card_clone.querySelector("#product-brand-a")
-                .href = "search.html";
-        product_brand_card_clone.querySelector("#product-brand-title")
-                .innerHTML = item.name;
-        product_brand_container.appendChild(product_brand_card_clone);
-        card_delay += 100;
-        sal();
+
+function loadProducts(json) {
+
+    const product_card_container = document.getElementById("product-card-container");
+    const product_card = document.getElementById("product-card");
+    product_card_container.innerHTML = "";
+//    let card_delay = 200;
+    json.productList.forEach(item => {
+        let product_card_clone = product_card.cloneNode(true);
+        product_card_clone.querySelector("#product_image_container")
+                .innerHTML = `<img class="img-fluid w-100" src="product-images\\${item.id}\\image1.png" alt="">`;
+        product_card_clone.querySelector("#product_title")
+                .innerHTML = item.title;
+        product_card_clone.querySelector("#product_category")
+                .innerHTML = item.subCategory.name;
+        product_card_clone.querySelector("#product_price")
+                .innerHTML = `Rs. ${new Intl.NumberFormat(
+                        "en-US",
+                        {minimumFractionDigits: 2}).format(item.price)}`;
+        product_card_clone.querySelector("#product_view_details")
+                .href = `single-product.html?id=${item.id}`;
+        product_card_clone.querySelector("#product_add_to_cart").addEventListener(
+                "click", (e) => {
+            addToCart(item.id, 1);
+            e.preventDefault();
+        });
+        product_card_clone.style.display = "block";
+        product_card_container.appendChild(product_card_clone);
+//        card_delay += 100;
+//        sal();
     });
 }
 
 function loadNewArrivals(json) {
-    const new_arrival_product_container = document.getElementById("new-arrival-product-container");
-    new_arrival_product_container.innerHTML = "";
-
-    json.productList.forEach(item => {
-        let product_card = `   <div class="col-xl-3 col-lg-4 col-sm-6 col-12 mb--30">
-                                        <div class="axil-product product-style-one">
-                                            <div class="thumbnail">
-                                                <a href="single-product.html?id=${item.id}">
-                                                    <img data-sal-delay="200" data-sal-duration="800" loading="lazy" class="main-img" src="product-images\\${item.id}\\image1.png" alt="Product Images">
-                                                    <img class="hover-img" src="product-images\\${item.id}\\image2.png" alt="Product Images">
-                                                </a>
-
-                                                <div class="product-hover-action">
-                                                    <ul class="cart-action">
-                                                        <li class="quickview"><a href="single-product.html?id=${item.id}"><i class="far fa-eye"></i></a></li>
-                                                        <li class="select-option"><a onclick="addToCart(${item.id},1);">Add To Cart</a></li>
-                                                        <li class="wishlist"><a href="#"><i class="far fa-heart"></i></a></li>
-                                                    </ul>
-                                                </div>
-                                            </div>
-                                            <div class="product-content">
-                                                <div class="inner">
-                                                    <h5 class="title"><a href="#">${item.title}</a></h5>
-                                                    <div class="product-price-variant">
-                                                        <span class="price current-price">Rs. ${new Intl.NumberFormat(
-                "en-US",
-                {minimumFractionDigits: 2})
-                .format(item.price)}</span>
-                                                    </div>
-                                                    <div class="color-variant-wrapper">
-                                                        <ul class="color-variant">
-                                                            <li class="color-extra-01 active"><span style="border-color:black;">
-<span class="color" style="background-color:${item.color.value};"></span></span>
-                                                            </li>
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>`;
-        new_arrival_product_container.innerHTML += product_card;
+    const newArrival_card_container = document.getElementById("newArrival-card-container");
+    const newArrival_card = document.getElementById("newArrival-card");
+    newArrival_card_container.innerHTML = "";
+//    let card_delay = 200;
+    json.newProductList.forEach(item => {
+        let newArrival_card_clone = newArrival_card.cloneNode(true);
+        newArrival_card_clone.querySelector("#newArrival_image_container")
+                .innerHTML = `<img class="img-fluid w-100" src="product-images\\${item.id}\\image1.png" alt="">`;
+        newArrival_card_clone.querySelector("#newArrival_title")
+                .innerHTML = item.title;
+        newArrival_card_clone.querySelector("#newArrival_category")
+                .innerHTML = item.subCategory.name;
+        newArrival_card_clone.querySelector("#newArrival_price")
+                .innerHTML = `Rs. ${new Intl.NumberFormat(
+                        "en-US",
+                        {minimumFractionDigits: 2}).format(item.price)}`;
+        newArrival_card_clone.querySelector("#newArrival_view_detail")
+                .href = `single-product.html?id=${item.id}`;
+        newArrival_card_clone.querySelector("#newArrival_add_to_cart").addEventListener(
+                "click", (e) => {
+            addToCart(item.id, 1);
+            e.preventDefault();
+        });
+        newArrival_card_clone.style.display = "block";
+        newArrival_card_container.appendChild(newArrival_card_clone);
+//        card_delay += 100;
+//        sal();
     });
 }
 
 async function addToCart(productId, qty) {
 //    const popup = new Notification();// link notification js in single-product.html
+    console.log(productId, qty);
     const response = await fetch("AddToCart?prId=" + productId + "&qty=" + qty);
     if (response.ok) {
         const json = await response.json(); // await response.text();
@@ -121,10 +121,12 @@ async function addToCart(productId, qty) {
         }
     } else {
         ava({
-                icon: 'danger',
-                text: "Something went wrong. Try again"
-            });
+            icon: 'danger',
+            text: "Something went wrong. Try again"
+        });
     }
+    
+    viewCart();
 }
 
 
